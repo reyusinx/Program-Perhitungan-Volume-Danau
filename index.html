@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Volume Danau | Matematika Komputer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "#f0f9ff",
+                100: "#e0f2fe",
+                200: "#bae6fd",
+                300: "#7dd3fc",
+                400: "#38bdf8",
+                500: "#0ea5e9",
+                600: "#0284c7",
+                700: "#0369a1",
+                800: "#075985",
+                900: "#0c4a6e",
+              },
+              surface: {
+                50: "#fafafa",
+                100: "#f5f5f5",
+                200: "#e5e5e5",
+                300: "#d4d4d4",
+                400: "#a3a3a3",
+                500: "#737373",
+                600: "#525252",
+                700: "#404040",
+                800: "#262626",
+                900: "#171717",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+            },
+            animation: {
+              float: "float 3s ease-in-out infinite",
+              "slide-up": "slide-up 0.3s ease-out",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-5px)" },
+              },
+              "slide-up": {
+                "0%": { transform: "translateY(10px)", opacity: "0" },
+                "100%": { transform: "translateY(0)", opacity: "1" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="font-sans bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen wave-pattern"
+  >
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      <!-- Header -->
+      <header class="text-center mb-12 animate-slide-up">
+        <div
+          class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 text-white mb-4 shadow-lg"
+        >
+          <i class="fas fa-water text-2xl"></i>
+        </div>
+        <h1 class="text-4xl font-bold text-gray-900 mb-2">
+          Kalkulator Volume Danau
+        </h1>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          Prototipe web untuk menghitung volume danau menggunakan metode
+          lapisan. Dibuat oleh
+          <a
+            href="https://reyusin.vercel.app/"
+            class="text-blue-600 hover:text-blue-800 font-medium"
+            >Immanuel Rey Usmin Sinaga</a
+          >
+          untuk Mata Kuliah Matematika Komputer 1.
+        </p>
+      </header>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Left Panel - Inputs -->
+        <div class="lg:col-span-2 space-y-8">
+          <!-- Input Card -->
+          <div class="glass-card rounded-2xl p-8 animate-slide-up">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center mr-4"
+              >
+                <i class="fas fa-sliders-h text-blue-600"></i>
+              </div>
+              <h2 class="text-2xl font-bold text-gray-900">Parameter Input</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <!-- Surface Area -->
+              <div class="space-y-3">
+                <label class="flex items-center text-gray-700 font-medium">
+                  <i class="fas fa-expand-arrows-alt mr-2 text-blue-500"></i>
+                  Luas Permukaan (m²)
+                </label>
+                <div class="relative">
+                  <input
+                    type="number"
+                    id="surfaceArea"
+                    min="1"
+                    value="5000"
+                    step="100"
+                    class="w-full px-4 py-3 pl-12 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                  />
+                  <div
+                    class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  >
+                    <i class="fas fa-ruler-combined"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Max Depth -->
+              <div class="space-y-3">
+                <label class="flex items-center text-gray-700 font-medium">
+                  <i class="fas fa-tachometer-alt mr-2 text-blue-500"></i>
+                  Kedalaman Maksimum (m)
+                </label>
+                <div class="relative">
+                  <input
+                    type="number"
+                    id="maxDepth"
+                    min="1"
+                    value="20"
+                    step="1"
+                    class="w-full px-4 py-3 pl-12 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                  />
+                  <div
+                    class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  >
+                    <i class="fas fa-arrow-down"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interval -->
+              <div class="space-y-3">
+                <label class="flex items-center text-gray-700 font-medium">
+                  <i class="fas fa-layer-group mr-2 text-blue-500"></i>
+                  Interval Lapisan (m)
+                </label>
+                <div class="relative">
+                  <input
+                    type="number"
+                    id="interval"
+                    min="0.5"
+                    value="2"
+                    step="0.5"
+                    class="w-full px-4 py-3 pl-12 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                  />
+                  <div
+                    class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  >
+                    <i class="fas fa-sliders-h"></i>
+                  </div>
+                </div>
+                <p class="text-sm text-gray-500">
+                  Semakin kecil interval, semakin akurat hasil
+                </p>
+              </div>
+
+              <!-- Slope Factor -->
+              <div class="space-y-3">
+                <label class="flex items-center text-gray-700 font-medium">
+                  <i class="fas fa-mountain mr-2 text-blue-500"></i>
+                  Kemiringan Dasar
+                </label>
+                <div class="relative">
+                  <select
+                    id="slopeFactor"
+                    class="w-full px-4 py-3 pl-12 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none appearance-none"
+                  >
+                    <option value="0.9">Landai (0.9)</option>
+                    <option value="0.95" selected>Sedang (0.95)</option>
+                    <option value="0.98">Curam (0.98)</option>
+                  </select>
+                  <div
+                    class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  >
+                    <i class="fas fa-angle-double-down"></i>
+                  </div>
+                  <div
+                    class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  >
+                    <i class="fas fa-chevron-down"></i>
+                  </div>
+                </div>
+                <p class="text-sm text-gray-500">
+                  Faktor pengurangan luas per meter
+                </p>
+              </div>
+            </div>
+
+            <!-- Calculate Button -->
+            <button
+              id="calculateBtn"
+              class="w-full mt-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center group"
+            >
+              <i class="fas fa-calculator mr-3 group-hover:animate-float"></i>
+              Hitung Volume Danau
+            </button>
+          </div>
+
+          <!-- Visualization -->
+          <div
+            class="glass-card rounded-2xl p-8 animate-slide-up"
+            style="animation-delay: 0.1s"
+          >
+            <div class="flex items-center mb-6">
+              <div
+                class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center mr-4"
+              >
+                <i class="fas fa-chart-area text-purple-600"></i>
+              </div>
+              <h2 class="text-2xl font-bold text-gray-900">
+                Visualisasi Danau
+              </h2>
+            </div>
+
+            <div
+              class="bg-gradient-to-b from-blue-50 to-gray-50 rounded-xl p-4 border border-gray-100"
+            >
+              <canvas
+                id="lakeCanvas"
+                width="800"
+                height="400"
+                class="w-full h-auto rounded-lg"
+              ></canvas>
+            </div>
+
+            <!-- Canvas Controls -->
+            <div class="flex justify-center mt-6 space-x-3">
+              <button
+                onclick="resetView()"
+                class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg flex items-center transition-all"
+              >
+                <i class="fas fa-redo mr-2"></i> Reset View
+              </button>
+              <button
+                onclick="toggleLabels()"
+                class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg flex items-center transition-all"
+              >
+                <i class="fas fa-tag mr-2"></i> Toggle Labels
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel - Results -->
+        <div class="space-y-8">
+          <!-- Results Card -->
+          <div
+            class="glass-card rounded-2xl p-8 animate-slide-up"
+            style="animation-delay: 0.2s"
+          >
+            <div class="flex items-center mb-6">
+              <div
+                class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center mr-4"
+              >
+                <i class="fas fa-chart-pie text-green-600"></i>
+              </div>
+              <h2 class="text-2xl font-bold text-gray-900">
+                Hasil Perhitungan
+              </h2>
+            </div>
+
+            <div class="space-y-6">
+              <!-- Total Volume -->
+              <div
+                class="bg-gradient-to-r from-blue-50 to-indigo-50 p-5 rounded-xl border border-blue-100"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-gray-600 text-sm font-medium">
+                      Volume Total
+                    </p>
+                    <p
+                      id="totalVolume"
+                      class="text-3xl font-bold text-gray-900 mt-1"
+                    >
+                      0 m³
+                    </p>
+                  </div>
+                  <div
+                    class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center"
+                  >
+                    <i class="fas fa-water text-white text-xl"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stats Grid -->
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-gray-50 p-4 rounded-xl">
+                  <p class="text-gray-500 text-sm">Lapisan</p>
+                  <p
+                    id="layerCount"
+                    class="text-xl font-bold text-gray-900 mt-1"
+                  >
+                    0
+                  </p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl">
+                  <p class="text-gray-500 text-sm">Kedalaman Rata²</p>
+                  <p id="avgDepth" class="text-xl font-bold text-gray-900 mt-1">
+                    0 m
+                  </p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl">
+                  <p class="text-gray-500 text-sm">Luas Rata²</p>
+                  <p id="avgArea" class="text-xl font-bold text-gray-900 mt-1">
+                    0 m²
+                  </p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl">
+                  <p class="text-gray-500 text-sm">Volume/Lapisan</p>
+                  <p
+                    id="volumePerLayer"
+                    class="text-xl font-bold text-gray-900 mt-1"
+                  >
+                    0 m³
+                  </p>
+                </div>
+              </div>
+
+              <!-- Layer Progress -->
+              <div class="pt-4 border-t border-gray-100">
+                <div class="flex justify-between mb-2">
+                  <p class="text-gray-600 font-medium">Progress Perhitungan</p>
+                  <p id="progressPercentage" class="text-blue-600 font-bold">
+                    0%
+                  </p>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div
+                    id="progressBar"
+                    class="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full transition-all duration-500"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layers Table -->
+          <div
+            class="glass-card rounded-2xl p-8 animate-slide-up"
+            style="animation-delay: 0.3s"
+          >
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center">
+                <div
+                  class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-list-ol text-amber-600"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900">Detail Lapisan</h2>
+              </div>
+              <button
+                id="toggleTable"
+                class="text-gray-500 hover:text-gray-700"
+              >
+                <i class="fas fa-chevron-up"></i>
+              </button>
+            </div>
+
+            <div id="tableContainer" class="overflow-y-auto max-h-80">
+              <table class="w-full">
+                <thead class="sticky top-0 bg-gray-50">
+                  <tr
+                    class="text-left text-gray-500 text-sm border-b border-gray-100"
+                  >
+                    <th class="pb-3 font-medium">#</th>
+                    <th class="pb-3 font-medium">Kedalaman</th>
+                    <th class="pb-3 font-medium">Luas</th>
+                    <th class="pb-3 font-medium">Volume</th>
+                  </tr>
+                </thead>
+                <tbody id="layerTableBody" class="text-gray-700">
+                  <tr>
+                    <td colspan="4" class="py-8 text-center text-gray-400">
+                      <i class="fas fa-water text-3xl mb-3 opacity-30"></i>
+                      <p>Klik "Hitung" untuk memulai</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
